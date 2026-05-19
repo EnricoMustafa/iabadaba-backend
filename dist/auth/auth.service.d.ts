@@ -1,0 +1,20 @@
+import { RegisterDto } from './dto/register.dto';
+import { LoginDto } from './dto/login.dto';
+import { PrismaService } from "../prisma/prisma.service";
+import { JwtService } from '@nestjs/jwt';
+export declare class AuthService {
+    private prisma;
+    private jwtService;
+    constructor(prisma: PrismaService, jwtService: JwtService);
+    register(user: RegisterDto): Promise<{
+        email: string;
+        name: string;
+        id: string;
+        createdAt: Date;
+        updatedAt: Date;
+        deletedAt: Date | null;
+    }>;
+    login(user: LoginDto): Promise<{
+        access_token: string;
+    }>;
+}
