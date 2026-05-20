@@ -13,6 +13,10 @@ export declare class AuthController {
         deletedAt: Date | null;
     }>;
     login(loginDto: LoginDto): Promise<{
+        data: {
+            name: string;
+            email: string;
+        };
         access_token: string;
     }>;
 }

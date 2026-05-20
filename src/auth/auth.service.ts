@@ -49,10 +49,14 @@ export class AuthService {
       const passwordTrue = await bcrypt.compare(user.password, email.passwordHash);
     if(!passwordTrue) throw new UnauthorizedException('Credenciais invalidas!')
   const payload = { sub: email.id, email: email.email };
-console.log('login realizado com sucesso!');
-const name = email.name;
-console.log(name,' esta logado!');
 
-  return { access_token: this.jwtService.sign(payload) };
+
+  return {
+    data:{
+      name: email.name,
+      email: email.email
+    },
+     access_token: this.jwtService.sign(payload) 
+    };
       }
 }

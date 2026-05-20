@@ -5,14 +5,14 @@ export class RegisterDto {
     @IsNotEmpty()
     @IsEmail()
     @IsString()
-    email: string;
+    email: string = '';
 
     @IsNotEmpty()
     @IsString()
     @MinLength(6)
-    password: string;
+    password: string = '';
 
-    @IsNotEmpty()
+    @IsNotEmpty()  
     @IsString()
-    name: string
+    name: string = ''
 }

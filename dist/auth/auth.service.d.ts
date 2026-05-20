@@ -15,6 +15,10 @@ export declare class AuthService {
         deletedAt: Date | null;
     }>;
     login(user: LoginDto): Promise<{
+        data: {
+            name: string;
+            email: string;
+        };
         access_token: string;
     }>;
 }
