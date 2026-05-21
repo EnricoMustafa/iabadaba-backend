@@ -21,4 +21,9 @@ export declare class AuthService {
         };
         access_token: string;
     }>;
+    me(userId: string): Promise<{
+        email: string;
+        name: string;
+        id: string;
+    } | null>;
 }

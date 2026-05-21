@@ -50,7 +50,6 @@ export class AuthService {
     if(!passwordTrue) throw new UnauthorizedException('Credenciais invalidas!')
   const payload = { sub: email.id, email: email.email };
 
-
   return {
     data:{
       name: email.name,
@@ -58,5 +57,12 @@ export class AuthService {
     },
      access_token: this.jwtService.sign(payload) 
     };
-      }
+  }
+
+  async me(userId: string){
+    return this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true, name: true, email: true }
+    })
+  }
 }

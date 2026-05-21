@@ -19,4 +19,9 @@ export declare class AuthController {
         };
         access_token: string;
     }>;
+    me(req: any): Promise<{
+        email: string;
+        name: string;
+        id: string;
+    } | null>;
 }

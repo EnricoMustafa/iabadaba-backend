@@ -92,6 +92,12 @@ let AuthService = class AuthService {
             access_token: this.jwtService.sign(payload)
         };
     }
+    async me(userId) {
+        return this.prisma.user.findUnique({
+            where: { id: userId },
+            select: { id: true, name: true, email: true }
+        });
+    }
 };
 exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([
